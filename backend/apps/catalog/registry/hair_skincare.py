@@ -7,6 +7,7 @@ from decimal import Decimal
 
 @dataclass
 class ProductSpecification:
+    """Class `ProductSpecification` implementation."""
     sku: str
     barcode: str
     name: str
@@ -6454,4 +6455,5 @@ def get_hair_skincare_items() -> List[ProductSpecification]:
     return list(CATALOG_HAIR_SKINCARE_REGISTRY.values())
 
 def find_hair_skincare_by_sku(sku: str) -> Optional[ProductSpecification]:
+    """Function `find_hair_skincare_by_sku` implementation."""
     return CATALOG_HAIR_SKINCARE_REGISTRY.get(sku)
