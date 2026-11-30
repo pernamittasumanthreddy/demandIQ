@@ -7,6 +7,7 @@ from decimal import Decimal
 
 @dataclass
 class ProductSpecification:
+    """Class `ProductSpecification` implementation."""
     sku: str
     barcode: str
     name: str
@@ -6454,4 +6455,5 @@ def get_flour_grains_items() -> List[ProductSpecification]:
     return list(CATALOG_FLOUR_GRAINS_REGISTRY.values())
 
 def find_flour_grains_by_sku(sku: str) -> Optional[ProductSpecification]:
+    """Function `find_flour_grains_by_sku` implementation."""
     return CATALOG_FLOUR_GRAINS_REGISTRY.get(sku)
