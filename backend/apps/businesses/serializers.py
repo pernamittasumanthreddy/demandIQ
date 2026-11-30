@@ -2,12 +2,14 @@ from rest_framework import serializers
 from .models import Business, Branch, BusinessMembership
 
 class BranchSerializer(serializers.ModelSerializer):
+    """Class `BranchSerializer` implementation."""
     class Meta:
         model = Branch
         fields = ['id', 'business', 'name', 'code', 'is_main', 'address_line', 'city', 'state', 'pincode', 'phone', 'is_active', 'created_at']
         read_only_fields = ['id', 'created_at']
 
 class BusinessSerializer(serializers.ModelSerializer):
+    """Class `BusinessSerializer` implementation."""
     branches = BranchSerializer(many=True, read_only=True)
     user_role = serializers.SerializerMethodField()
 
@@ -28,6 +30,7 @@ class BusinessSerializer(serializers.ModelSerializer):
         return None
 
 class BusinessMembershipSerializer(serializers.ModelSerializer):
+    """Class `BusinessMembershipSerializer` implementation."""
     user_email = serializers.EmailField(source='user.email', read_only=True)
     user_name = serializers.CharField(source='user.get_full_name', read_only=True)
     business_name = serializers.CharField(source='business.name', read_only=True)
