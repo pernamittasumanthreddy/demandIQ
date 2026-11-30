@@ -4,6 +4,7 @@ from django.conf import settings
 from django.utils.text import slugify
 
 class IndustryType(models.TextChoices):
+    """Class `IndustryType` implementation."""
     GROCERY = 'GROCERY', 'Grocery & Supermarket (Kirana)'
     PHARMACY = 'PHARMACY', 'Pharmacy & Medical Store'
     STATIONERY = 'STATIONERY', 'Stationery & Bookstore'
@@ -12,6 +13,7 @@ class IndustryType(models.TextChoices):
     RETAIL_GENERAL = 'RETAIL_GENERAL', 'General Retail'
 
 class MemberRole(models.TextChoices):
+    """Class `MemberRole` implementation."""
     PLATFORM_ADMIN = 'PLATFORM_ADMIN', 'Platform Administrator'
     OWNER = 'OWNER', 'Business Owner'
     MANAGER = 'MANAGER', 'Business Manager'
@@ -20,6 +22,7 @@ class MemberRole(models.TextChoices):
     VIEWER = 'VIEWER', 'Read-Only Viewer'
 
 class Business(models.Model):
+    """Class `Business` implementation."""
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     name = models.CharField(max_length=200, verbose_name="Business Name")
     slug = models.SlugField(max_length=220, unique=True, blank=True)
@@ -57,6 +60,7 @@ class Business(models.Model):
 
 
 class Branch(models.Model):
+    """Class `Branch` implementation."""
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     business = models.ForeignKey(Business, on_delete=models.CASCADE, related_name='branches')
     name = models.CharField(max_length=150, verbose_name="Branch Name")
@@ -81,6 +85,7 @@ class Branch(models.Model):
 
 
 class BusinessMembership(models.Model):
+    """Class `BusinessMembership` implementation."""
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='memberships')
     business = models.ForeignKey(Business, on_delete=models.CASCADE, related_name='memberships')
     branch = models.ForeignKey(Branch, on_delete=models.SET_NULL, null=True, blank=True, related_name='assigned_members')
