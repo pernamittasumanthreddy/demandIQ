@@ -16,6 +16,7 @@ from apps.notifications.models import Notification, NotificationSeverity
 User = get_user_model()
 
 class Command(BaseCommand):
+    """Class `Command` implementation."""
     help = "Seeds DemandIQ with realistic Indian Retail demonstration dataset (Sri Lakshmi Supermarket & Kirana)"
 
     def handle(self, *args, **options):
