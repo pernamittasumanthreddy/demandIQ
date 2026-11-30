@@ -9,6 +9,7 @@ from apps.sales.models import SalesTransaction, SalesTransactionItem
 from apps.catalog.models import Product, ProductCategory
 
 class SalesOverviewAnalyticsView(views.APIView):
+    """Class `SalesOverviewAnalyticsView` implementation."""
     permission_classes = [permissions.AllowAny]
 
     def get(self, request):
