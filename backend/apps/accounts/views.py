@@ -5,6 +5,7 @@ from .models import User
 from .serializers import UserSerializer, RegisterSerializer, LoginSerializer
 
 class RegisterView(views.APIView):
+    """Class `RegisterView` implementation."""
     permission_classes = [permissions.AllowAny]
 
     def post(self, request):
@@ -19,6 +20,7 @@ class RegisterView(views.APIView):
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 class LoginView(views.APIView):
+    """Class `LoginView` implementation."""
     permission_classes = [permissions.AllowAny]
 
     def post(self, request):
@@ -33,6 +35,7 @@ class LoginView(views.APIView):
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 class LogoutView(views.APIView):
+    """Class `LogoutView` implementation."""
     permission_classes = [permissions.IsAuthenticated]
 
     def post(self, request):
@@ -40,6 +43,7 @@ class LogoutView(views.APIView):
         return Response({'message': 'Logged out successfully.'}, status=status.HTTP_200_OK)
 
 class CurrentUserView(views.APIView):
+    """Class `CurrentUserView` implementation."""
     permission_classes = [permissions.AllowAny]
 
     def get(self, request):
