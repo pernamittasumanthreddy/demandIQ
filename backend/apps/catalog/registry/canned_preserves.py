@@ -7,6 +7,7 @@ from decimal import Decimal
 
 @dataclass
 class ProductSpecification:
+    """Class `ProductSpecification` implementation."""
     sku: str
     barcode: str
     name: str
@@ -6454,4 +6455,5 @@ def get_canned_preserves_items() -> List[ProductSpecification]:
     return list(CATALOG_CANNED_PRESERVES_REGISTRY.values())
 
 def find_canned_preserves_by_sku(sku: str) -> Optional[ProductSpecification]:
+    """Function `find_canned_preserves_by_sku` implementation."""
     return CATALOG_CANNED_PRESERVES_REGISTRY.get(sku)
