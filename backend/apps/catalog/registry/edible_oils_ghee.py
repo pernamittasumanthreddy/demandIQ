@@ -7,6 +7,7 @@ from decimal import Decimal
 
 @dataclass
 class ProductSpecification:
+    """Class `ProductSpecification` implementation."""
     sku: str
     barcode: str
     name: str
@@ -6454,4 +6455,5 @@ def get_edible_oils_ghee_items() -> List[ProductSpecification]:
     return list(CATALOG_EDIBLE_OILS_GHEE_REGISTRY.values())
 
 def find_edible_oils_ghee_by_sku(sku: str) -> Optional[ProductSpecification]:
+    """Function `find_edible_oils_ghee_by_sku` implementation."""
     return CATALOG_EDIBLE_OILS_GHEE_REGISTRY.get(sku)
