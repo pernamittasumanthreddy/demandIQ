@@ -16,6 +16,7 @@ if not PYTHON_EXE.exists():
     PYTHON_EXE = Path(sys.executable)
 
 def main():
+    """Function `main` implementation."""
     print("=" * 60)
     print("  DemandIQ — Know What Sells. Stock What Matters.")
     print("=" * 60)
