@@ -7,6 +7,7 @@ import os
 import subprocess
 
 def main():
+    """Function `main` implementation."""
     print("=" * 60)
     print("  DemandIQ — Intelligent Local Business Demand Forecaster")
     print("  Know What Sells. Stock What Matters. Grow with Confidence.")
