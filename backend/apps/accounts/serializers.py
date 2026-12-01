@@ -3,12 +3,14 @@ from django.contrib.auth import authenticate
 from .models import User
 
 class UserSerializer(serializers.ModelSerializer):
+    """Class `UserSerializer` implementation."""
     class Meta:
         model = User
         fields = ['id', 'username', 'email', 'first_name', 'last_name', 'phone', 'designation', 'is_verified', 'created_at']
         read_only_fields = ['id', 'created_at', 'is_verified']
 
 class RegisterSerializer(serializers.ModelSerializer):
+    """Class `RegisterSerializer` implementation."""
     password = serializers.CharField(write_only=True, min_length=8)
     business_name = serializers.CharField(write_only=True, required=False, default="")
 
@@ -25,6 +27,7 @@ class RegisterSerializer(serializers.ModelSerializer):
         return user
 
 class LoginSerializer(serializers.Serializer):
+    """Class `LoginSerializer` implementation."""
     email = serializers.EmailField()
     password = serializers.CharField(write_only=True)
 
