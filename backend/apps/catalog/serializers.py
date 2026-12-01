@@ -2,6 +2,7 @@ from rest_framework import serializers
 from .models import ProductCategory, Product
 
 class ProductCategorySerializer(serializers.ModelSerializer):
+    """Class `ProductCategorySerializer` implementation."""
     product_count = serializers.IntegerField(source='products.count', read_only=True)
 
     class Meta:
@@ -10,6 +11,7 @@ class ProductCategorySerializer(serializers.ModelSerializer):
         read_only_fields = ['id', 'created_at', 'product_count']
 
 class ProductSerializer(serializers.ModelSerializer):
+    """Class `ProductSerializer` implementation."""
     category_name = serializers.CharField(source='category.name', read_only=True)
     gross_margin_percent = serializers.ReadOnlyField()
     stock_status = serializers.ReadOnlyField()
