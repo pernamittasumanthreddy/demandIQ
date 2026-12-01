@@ -7,6 +7,7 @@ from .serializers import ProductCategorySerializer, ProductSerializer
 from apps.businesses.models import Business
 
 class ProductCategoryViewSet(viewsets.ModelViewSet):
+    """Class `ProductCategoryViewSet` implementation."""
     serializer_class = ProductCategorySerializer
     permission_classes = [permissions.AllowAny]
 
@@ -24,6 +25,7 @@ class ProductCategoryViewSet(viewsets.ModelViewSet):
 
 
 class ProductViewSet(viewsets.ModelViewSet):
+    """Class `ProductViewSet` implementation."""
     serializer_class = ProductSerializer
     permission_classes = [permissions.AllowAny]
     filter_backends = [filters.SearchFilter, filters.OrderingFilter]
