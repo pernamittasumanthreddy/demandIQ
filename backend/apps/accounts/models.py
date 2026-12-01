@@ -2,6 +2,7 @@ from django.db import models
 from django.contrib.auth.models import AbstractUser
 
 class User(AbstractUser):
+    """Class `User` implementation."""
     email = models.EmailField(unique=True, verbose_name="Email Address")
     phone = models.CharField(max_length=20, blank=True, default="", verbose_name="Phone Number")
     designation = models.CharField(max_length=100, blank=True, default="", verbose_name="Designation")
