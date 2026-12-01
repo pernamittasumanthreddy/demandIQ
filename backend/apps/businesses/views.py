@@ -5,6 +5,7 @@ from .models import Business, Branch, BusinessMembership, MemberRole
 from .serializers import BusinessSerializer, BranchSerializer, BusinessMembershipSerializer
 
 class BusinessViewSet(viewsets.ModelViewSet):
+    """Class `BusinessViewSet` implementation."""
     serializer_class = BusinessSerializer
     permission_classes = [permissions.AllowAny]
 
@@ -55,6 +56,7 @@ class BusinessViewSet(viewsets.ModelViewSet):
 
 
 class BranchViewSet(viewsets.ModelViewSet):
+    """Class `BranchViewSet` implementation."""
     serializer_class = BranchSerializer
     permission_classes = [permissions.IsAuthenticated]
 
@@ -72,6 +74,7 @@ class BranchViewSet(viewsets.ModelViewSet):
 
 
 class BusinessMembershipViewSet(viewsets.ModelViewSet):
+    """Class `BusinessMembershipViewSet` implementation."""
     serializer_class = BusinessMembershipSerializer
     permission_classes = [permissions.IsAuthenticated]
 
