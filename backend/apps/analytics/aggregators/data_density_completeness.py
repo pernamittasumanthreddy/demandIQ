@@ -6,6 +6,7 @@ from typing import List, Dict, Optional, Any
 
 @dataclass
 class AggregateRecord:
+    """Class `AggregateRecord` implementation."""
     record_id: str
     time_bucket: str
     entity_name: str
