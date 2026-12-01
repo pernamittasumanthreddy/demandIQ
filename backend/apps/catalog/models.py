@@ -4,6 +4,7 @@ from django.db import models
 from apps.businesses.models import Business
 
 class ProductCategory(models.Model):
+    """Class `ProductCategory` implementation."""
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     business = models.ForeignKey(Business, on_delete=models.CASCADE, related_name='categories')
     name = models.CharField(max_length=120, verbose_name="Category Name")
@@ -22,6 +23,7 @@ class ProductCategory(models.Model):
 
 
 class UnitOfMeasure(models.TextChoices):
+    """Class `UnitOfMeasure` implementation."""
     KG = 'KG', 'Kilogram (kg)'
     G = 'G', 'Gram (g)'
     L = 'L', 'Litre (L)'
@@ -32,6 +34,7 @@ class UnitOfMeasure(models.TextChoices):
     STRIP = 'STRIP', 'Strip (Tablets)'
 
 class Product(models.Model):
+    """Class `Product` implementation."""
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     business = models.ForeignKey(Business, on_delete=models.CASCADE, related_name='products')
     category = models.ForeignKey(ProductCategory, on_delete=models.SET_NULL, null=True, blank=True, related_name='products')
