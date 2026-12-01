@@ -3,6 +3,7 @@ from django.conf import settings
 from apps.businesses.models import Business
 
 class AuditEvent(models.Model):
+    """Class `AuditEvent` implementation."""
     ACTION_CHOICES = [
         ('CREATE', 'Created Entity'),
         ('UPDATE', 'Updated Entity'),
